@@ -71,6 +71,72 @@ deploy_file() {
     fi
 }
 
+# A machine policy block in an instruction file belongs to another tool. The
+# template does not have it, so carry it over instead of dropping it.
+POLICY_START='## agent-system:workspace-policy:start'
+POLICY_END='## agent-system:workspace-policy:end'
+
+deploy_instructions() {
+    local src="$1"
+    local dest="$2"
+    local policy merged
+
+    if [ ! -f "$dest" ]; then
+        deploy_file "$src" "$dest"
+        return 0
+    fi
+
+    if ! policy=$(awk -v start="$POLICY_START" -v end="$POLICY_END" '
+        $0 == start { if (seen++) bad = 1; inside = 1 }
+        inside { print }
+        $0 == end { if (!inside) bad = 1; inside = 0 }
+        END { exit (bad || inside) }
+    ' "$dest"); then
+        echo -e "${RED}⚠️  $dest: expected one '$POLICY_START' line followed by one '$POLICY_END' line; kept your existing file${NC}"
+        return 0
+    fi
+
+    if [ -z "$policy" ]; then
+        deploy_file "$src" "$dest"
+        return 0
+    fi
+
+    merged=$(mktemp)
+    { cat "$src"; printf '\n%s\n' "$policy"; } > "$merged"
+    deploy_file "$merged" "$dest"
+    rm -f "$merged"
+}
+
+# Only add settings the existing file lacks. Existing values, including whole
+# arrays such as permissions.allow, always win over the template.
+deploy_settings() {
+    local src="$1"
+    local dest="$2"
+    local merged
+
+    if [ ! -e "$dest" ]; then
+        deploy_file "$src" "$dest"
+        return 0
+    fi
+
+    if ! command -v jq &> /dev/null; then
+        echo -e "${RED}⚠️  jq is required to merge $dest; kept your existing file (install with: brew install jq)${NC}"
+        return 0
+    fi
+
+    merged=$(mktemp)
+    if ! jq -s 'if (.[1] | type) == "object" then .[1] * .[0] * .[1]
+                else error("expected a JSON object") end' "$src" "$dest" > "$merged"; then
+        echo -e "${RED}⚠️  could not merge $dest (see the jq error above); kept your existing file${NC}"
+    elif jq -en --slurpfile old "$dest" --slurpfile new "$merged" '$old == $new' > /dev/null; then
+        echo "   = ${dest#$HOME/.claude/} already has every template setting"
+    else
+        echo "   ${dest#$HOME/.claude/}: only missing settings are added, your values are kept"
+        deploy_file "$merged" "$dest"
+    fi
+    rm -f "$merged"
+}
+
 # Deploy every file under a directory, preserving relative layout
 deploy_dir() {
     local srcdir="$1"
@@ -95,8 +161,8 @@ deploy_dir() {
 # Deploy core configuration files
 echo -e "${GREEN}📄 Deploying core configuration files...${NC}"
 
-deploy_file "core/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
-deploy_file "core/settings.json" "$HOME/.claude/settings.json"
+deploy_instructions "core/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
+deploy_settings "core/settings.json" "$HOME/.claude/settings.json"
 deploy_file "core/personal-context.md" "$HOME/.claude/personal-context.md"
 
 # Deploy always-loaded rules and output styles
@@ -116,7 +182,7 @@ fi
 # Codex reads the same guidelines from AGENTS.md; skip unless Codex is set up
 if [ -d "$HOME/.codex" ]; then
     echo -e "${GREEN}🧭 Deploying Codex AGENTS.md...${NC}"
-    deploy_file "core/codex/AGENTS.md" "$HOME/.codex/AGENTS.md"
+    deploy_instructions "core/codex/AGENTS.md" "$HOME/.codex/AGENTS.md"
 
     # config.toml holds machine-local trust and notify entries, so only add
     # the auto-compact threshold and leave an existing value alone.
@@ -147,32 +213,6 @@ fi
 if [ -d "$BACKUP_DIR" ]; then
     echo -e "${YELLOW}📦 Replaced files were backed up to $BACKUP_DIR${NC}"
 fi
-
-# Create MCP configuration
-echo -e "${GREEN}⚙️  Configuring MCP services...${NC}"
-
-# Generate the reference file, then deploy it through the same confirmation path
-MCP_CONFIG_TMP=$(mktemp)
-trap 'rm -f "$MCP_CONFIG_TMP"' EXIT
-cat > "$MCP_CONFIG_TMP" << EOF
-{
-  "comment": "MCP services configuration",
-  "services": {
-    "notion-safe": {
-      "description": "Notion API with rate limiting",
-      "path": "$(pwd)/mcp/notion-safe/src/notion-mcp-wrapper.js"
-    }
-  },
-  "global_mcps": [
-    "filesystem",
-    "git",
-    "github",
-    "memory",
-    "brave-search"
-  ]
-}
-EOF
-deploy_file "$MCP_CONFIG_TMP" "$HOME/.claude/mcp-config.json"
 
 # Check if user wants to install MCP servers
 echo ""
