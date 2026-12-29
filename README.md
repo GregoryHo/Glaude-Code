@@ -35,6 +35,7 @@ Glaude-Code/
 │   ├── obsidian/        # Obsidian knowledge management
 │   └── excalidraw/      # Diagram generation
 ├── agents/              # Custom AI agents
+├── AGENT_TOOLS.md       # Agent tools to install, with commands
 └── install.sh           # Main deployment script
 ```
 
@@ -60,6 +61,10 @@ This will:
   already exists
 - Show a diff and ask before overwriting any file you already have —
   nothing is replaced silently, so your own settings survive by default
+- Add only the missing settings to an existing `settings.json`; values you
+  already have, including whole lists, are kept (needs `jq`)
+- Carry over an existing `agent-system:workspace-policy` block when it updates
+  `CLAUDE.md` or `AGENTS.md`
 - Back up only the files it actually replaces, to `~/.claude.backup.{timestamp}/`
 - Make configurations active for all Claude Code sessions
 
@@ -337,6 +342,7 @@ If using `notion-safe` wrapper:
 
 ## 📖 Documentation
 
+- **[AGENT_TOOLS.md](AGENT_TOOLS.md)** - Agent tools and how to install them
 - **[mcp/README.md](mcp/README.md)** - MCP services usage guide
 - **[mcp/MCP_*.md](mcp/)** - Individual service documentation
 - **[integrations/README.md](integrations/README.md)** - Third-party integrations

@@ -16,6 +16,12 @@ Personal development versions. Record future changes under Unreleased.
   `WebFetch` from the allow list. Machine-local entries stay out: LSP
   permissions (written by the retrieval installer), the auto-mode
   environment, directory marketplaces and the status line.
+- `install.sh` adds only missing settings to an existing `settings.json`
+  instead of replacing it, and carries over an existing
+  `agent-system:workspace-policy` block in `CLAUDE.md` and `AGENTS.md`. It no
+  longer writes `~/.claude/mcp-config.json`, which Claude Code does not read;
+  an existing copy is left in place.
+- Add `AGENT_TOOLS.md`, the list of agent tools with install commands.
 
 ## 0.2.0 — 2026-10-21
 
