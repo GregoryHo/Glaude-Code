@@ -22,6 +22,8 @@ Personal development versions. Record future changes under Unreleased.
   longer writes `~/.claude/mcp-config.json`, which Claude Code does not read;
   an existing copy is left in place.
 - Add `AGENT_TOOLS.md`, the list of agent tools with install commands.
+- Remove `mcp/CONTEXT7_SETUP.md`, a machine-specific setup record. Context7
+  setup stays in `mcp/MCP_Context7.md`, using `CONTEXT7_API_KEY`.
 
 ## 0.2.0 — 2026-10-21
 
