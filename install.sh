@@ -233,7 +233,7 @@ if [[ "$INSTALL_MCP" =~ ^[Yy]$ ]]; then
         
         echo ""
         echo -e "${YELLOW}Enter server names to install (space-separated), or press Enter to skip:${NC}"
-        echo -e "${GREEN}Example: context7 sequential-thinking${NC}"
+        echo -e "${GREEN}Example: context7 playwright${NC}"
         echo -n "> "
         read -r MCP_CHOICE
         
@@ -297,8 +297,6 @@ echo "Next steps:"
 echo "1. Review ~/.claude/CLAUDE.md for your global instructions"
 echo "2. Configure API keys for MCP servers that require them:"
 echo "   - Notion: export NOTION_TOKEN='your-key'"
-echo "   - Magic: export TWENTYFIRST_API_KEY='your-key'"
-echo "   - MorphLLM: export MORPH_API_KEY='your-key'"
 echo "3. Manage MCP servers: python3 mcp/install_mcp.py [list|install|remove|status]"
 echo ""
 echo -e "${YELLOW}💡 Tip: Restart Claude Code after installing MCP servers${NC}"

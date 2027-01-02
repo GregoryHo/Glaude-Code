@@ -25,7 +25,10 @@ Personal development versions. Record future changes under Unreleased.
 - Remove `mcp/CONTEXT7_SETUP.md`, a machine-specific setup record. Context7
   setup stays in `mcp/MCP_Context7.md`, using `CONTEXT7_API_KEY`.
 - Remove the unused Archon, Magic, Morphllm, Selenium, Sequential and Serena
-  guides (`mcp/MCP_*.md`). Their install configs stay in `mcp/configs/`.
+  MCP servers: their guides, install configs, installer entries and README
+  sections. The `recommend code-review` preset goes too, since it listed only
+  removed servers. Servers already in `~/.claude.json` are left alone;
+  `status` shows them as unknown and `remove` still removes them.
 
 ## 0.2.0 — 2026-10-21
 

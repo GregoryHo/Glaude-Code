@@ -64,32 +64,10 @@ class MCPInstaller:
                     "category": "documentation",
                     "description": "Official library documentation and code examples (optional API key for higher rate limits)"
                 },
-                "sequential-thinking": {
-                    "requires_api_key": False,
-                    "category": "problem-solving",
-                    "description": "Multi-step problem solving and systematic analysis"
-                },
-                "magic": {
-                    "requires_api_key": True,
-                    "api_key_env": "TWENTYFIRST_API_KEY",
-                    "category": "ui-generation",
-                    "description": "Modern UI component generation and design systems"
-                },
                 "playwright": {
                     "requires_api_key": False,
                     "category": "testing",
                     "description": "Cross-browser E2E testing and automation"
-                },
-                "serena": {
-                    "requires_api_key": False,
-                    "category": "code-analysis",
-                    "description": "Semantic code analysis and intelligent editing"
-                },
-                "morphllm-fast-apply": {
-                    "requires_api_key": True,
-                    "api_key_env": "MORPH_API_KEY",
-                    "category": "code-modification",
-                    "description": "Fast Apply capability for context-aware code modifications"
                 },
                 "notion": {
                     "requires_api_key": True,
@@ -104,19 +82,6 @@ class MCPInstaller:
                     "description": "Enterprise-grade Notion wrapper with rate limiting and audit logging",
                     "rate_limit": "100 operations/hour (configurable)",
                     "note": "Provides safety features for production AI automation"
-                },
-                "archon": {
-                    "requires_api_key": False,
-                    "category": "knowledge-management",
-                    "description": "AI-powered knowledge base and task management platform",
-                    "requires_docker": True,
-                    "note": "Requires Docker running with Archon services (docker compose up)"
-                },
-                "selenium": {
-                    "requires_api_key": False,
-                    "category": "testing",
-                    "description": "Cross-browser web automation with Selenium WebDriver",
-                    "note": "Requires browser drivers (ChromeDriver, GeckoDriver, etc.)"
                 },
                 "chrome-devtools": {
                     "requires_api_key": False,
@@ -361,23 +326,19 @@ class MCPInstaller:
         """Recommend MCP servers based on use case"""
         recommendations = {
             "starter": {
-                "servers": ["context7", "sequential-thinking"],
-                "description": "Basic documentation and problem-solving capabilities"
+                "servers": ["context7"],
+                "description": "Library documentation and code examples"
             },
             "web-dev": {
-                "servers": ["context7", "magic", "playwright"],
-                "description": "Web development with UI generation and testing"
-            },
-            "code-review": {
-                "servers": ["serena", "sequential-thinking"],
-                "description": "Code analysis and systematic review"
+                "servers": ["context7", "playwright"],
+                "description": "Web development with documentation and testing"
             },
             "productivity": {
-                "servers": ["notion", "sequential-thinking"],
-                "description": "Task management and systematic planning"
+                "servers": ["notion"],
+                "description": "Task management and knowledge base"
             },
             "full-stack": {
-                "servers": ["context7", "serena", "playwright", "magic"],
+                "servers": ["context7", "playwright"],
                 "description": "Complete development toolkit"
             }
         }
@@ -426,8 +387,8 @@ Examples:
   %(prog)s recommend               # Show use-case recommendations
   %(prog)s recommend starter       # Get starter recommendations
   %(prog)s install context7        # Install a single server
-  %(prog)s install notion serena   # Install multiple servers
-  %(prog)s remove magic            # Remove a server
+  %(prog)s install notion playwright # Install multiple servers
+  %(prog)s remove playwright       # Remove a server
   %(prog)s status                  # Show configuration status
         """
     )
@@ -452,7 +413,7 @@ Examples:
     
     # Recommend command
     recommend_parser = subparsers.add_parser("recommend", help="Get server recommendations")
-    recommend_parser.add_argument("use_case", nargs="?", choices=["starter", "web-dev", "code-review", "productivity", "full-stack"], help="Use case for recommendations")
+    recommend_parser.add_argument("use_case", nargs="?", choices=["starter", "web-dev", "productivity", "full-stack"], help="Use case for recommendations")
     
     args = parser.parse_args()
     

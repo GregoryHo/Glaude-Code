@@ -29,7 +29,7 @@ Glaude-Code/
 │   └── codex/AGENTS.md  # Codex counterpart of CLAUDE.md
 ├── mcp/                 # MCP service configurations
 │   ├── configs/         # Individual JSON config files
-│   ├── MCP_*.md         # Documentation for some services
+│   ├── MCP_*.md         # Documentation for each service
 │   └── install_mcp.py   # Installation manager
 ├── integrations/        # Third-party integrations
 │   ├── obsidian/        # Obsidian knowledge management
@@ -78,7 +78,7 @@ python3 mcp/install_mcp.py list
 python3 mcp/install_mcp.py install context7
 
 # Install multiple services
-python3 mcp/install_mcp.py install context7 playwright sequential-thinking
+python3 mcp/install_mcp.py install context7 playwright
 
 # Check installation status
 python3 mcp/install_mcp.py status
@@ -91,12 +91,6 @@ For MCP services that require API keys, add to your shell profile (`~/.zshrc` or
 ```bash
 # Notion integration (optional)
 export NOTION_TOKEN='your-notion-token'
-
-# Magic UI generation (optional)
-export TWENTYFIRST_API_KEY='your-21st-key'
-
-# MorphLLM Fast Apply (optional)
-export MORPH_API_KEY='your-morph-key'
 
 # Context7 (optional, for higher rate limits)
 export CONTEXT7_API_KEY='your-key'
@@ -113,14 +107,8 @@ Then reload your shell: `source ~/.zshrc`
 | Service | Category | API Key | Description |
 |---------|----------|---------|-------------|
 | **context7** | Documentation | Optional | Official library documentation and code examples |
-| **sequential-thinking** | Problem Solving | No | Multi-step problem solving and analysis |
-| **serena** | Code Analysis | No | Semantic code analysis and intelligent editing |
 | **playwright** | Testing | No | Cross-browser E2E testing and automation |
-| **selenium** | Testing | No | Industry-standard browser automation |
 | **chrome-devtools** | Browser | No | Chrome DevTools Protocol for debugging |
-| **archon** | Knowledge | No | AI-powered knowledge base and task management |
-| **magic** | UI Generation | Yes | Modern UI component generation |
-| **morphllm-fast-apply** | Code Modification | Yes | Context-aware code modifications |
 | **notion** | Productivity | Yes | Official Notion integration |
 | **notion-safe** | Productivity | Yes | Enterprise Notion wrapper with safety features |
 
@@ -137,10 +125,10 @@ python3 mcp/install_mcp.py recommend starter
 python3 mcp/install_mcp.py install context7
 
 # Install multiple servers
-python3 mcp/install_mcp.py install notion serena magic
+python3 mcp/install_mcp.py install notion playwright
 
 # Remove server
-python3 mcp/install_mcp.py remove magic
+python3 mcp/install_mcp.py remove playwright
 
 # Check what's installed
 python3 mcp/install_mcp.py status
@@ -153,19 +141,14 @@ python3 mcp/install_mcp.py status
 python3 mcp/install_mcp.py install context7
 ```
 
-**Basic Development**:
-```bash
-python3 mcp/install_mcp.py install context7 sequential-thinking
-```
-
 **Full Stack Development**:
 ```bash
-python3 mcp/install_mcp.py install context7 serena playwright sequential-thinking
+python3 mcp/install_mcp.py install context7 playwright
 ```
 
 **With Task Management**:
 ```bash
-python3 mcp/install_mcp.py install context7 archon notion
+python3 mcp/install_mcp.py install context7 notion
 ```
 
 ---
@@ -188,20 +171,6 @@ npx playwright install
 # - "test across Chrome, Firefox, and Safari"
 ```
 
-### Using Selenium (Legacy)
-
-```bash
-# Install Selenium MCP
-python3 mcp/install_mcp.py install selenium
-
-# Install browser drivers
-npm install -g chromedriver
-
-# Use in Claude Code with phrases like:
-# - "test with Selenium WebDriver"
-# - "run tests on Selenium Grid"
-```
-
 ### Using Chrome DevTools
 
 ```bash
@@ -213,7 +182,6 @@ python3 mcp/install_mcp.py install chrome-devtools
 
 **Choosing the Right Tool**:
 - **Playwright**: Modern apps, cross-browser testing, auto-wait features
-- **Selenium**: Legacy systems, enterprise environments, WebDriver compliance
 - **Chrome DevTools**: Performance profiling, network analysis, debugging
 
 ---
@@ -270,7 +238,7 @@ for file in mcp/configs/*.json; do python3 -m json.tool "$file" > /dev/null && e
 grep -r "TOKEN|KEY|SECRET" --exclude-dir=node_modules --exclude-dir=.git
 
 # Verify environment variables
-env | grep -E "NOTION_TOKEN|TWENTYFIRST_API_KEY|MORPH_API_KEY|CONTEXT7_API_KEY" | sed 's/=.*/=***/'
+env | grep -E "NOTION_TOKEN|CONTEXT7_API_KEY" | sed 's/=.*/=***/'
 ```
 
 ### Updating the Framework
