@@ -29,7 +29,7 @@ Glaude-Code/
 │   └── codex/AGENTS.md  # Codex counterpart of CLAUDE.md
 ├── mcp/                 # MCP service configurations
 │   ├── configs/         # Individual JSON config files
-│   ├── MCP_*.md         # Documentation for each service
+│   ├── MCP_*.md         # Documentation for some services
 │   └── install_mcp.py   # Installation manager
 ├── integrations/        # Third-party integrations
 │   ├── obsidian/        # Obsidian knowledge management

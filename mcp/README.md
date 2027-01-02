@@ -100,14 +100,15 @@ mcp/
 │   ├── selenium.json
 │   ├── sequential-thinking.json
 │   └── serena.json
-├── MCP_*.md            # Detailed documentation for each server
+├── MCP_*.md            # Detailed documentation for some servers
 ├── install_mcp.py      # Installation and management script
 └── notion-safe/        # Custom Notion wrapper with rate limiting
 ```
 
 ## Documentation
 
-Each MCP server has detailed documentation in its corresponding `MCP_*.md` file:
+`chrome-devtools`, `context7`, `notion`, `notion-safe` and `playwright` have
+detailed documentation in their `MCP_*.md` files:
 - When to use the server
 - Comparison with alternatives
 - Integration patterns with other servers
